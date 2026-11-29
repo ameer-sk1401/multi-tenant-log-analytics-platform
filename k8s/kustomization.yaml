@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: log-analytics
+resources:
+  - 00-namespace-config.yaml
+  - 10-data.yaml
+  - 20-apps.yaml
+  - 30-ingress-hpa.yaml
+configMapGenerator:
+  - name: postgres-init
+    files:
+      - files/postgres/init.sql
+  - name: clickhouse-init
+    files:
+      - files/clickhouse/init.sql
+generatorOptions:
+  disableNameSuffixHash: true

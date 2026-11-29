@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1419;
+  --card: #1a222c;
+  --border: #2b3644;
+  --text: #e6edf3;
+  --muted: #8b98a5;
+  --accent: #2f81f7;
+  --error: #f85149;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+.page { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
+header h1 { margin: 0 0 4px; }
+header p, .muted { color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.card h2 { margin-top: 0; font-size: 1.05rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.stat span { color: var(--muted); display: block; font-size: 0.85rem; }
+.stat strong { font-size: 1.6rem; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.grow { flex: 1; min-width: 240px; }
+input, select { background: #0d1117; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+label input { display: block; width: 100%; margin-top: 6px; }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+button:hover { opacity: 0.9; }
+.error { color: var(--error); }
+.chart { display: flex; align-items: flex-end; gap: 2px; height: 140px; }
+.bar-wrap { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-width: 3px; }
+.bar { background: var(--accent); width: 100%; }
+.bar.errors { background: var(--error); }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.badge { padding: 2px 8px; border-radius: 999px; background: #21262d; font-size: 0.75rem; }
+.badge.error, .badge.fatal { background: #5a1d1d; color: #ffb4ae; }
+.badge.warn { background: #4d3a12; color: #ffd8a8; }
+.rules { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rules li { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+code { color: #a5d6ff; }
